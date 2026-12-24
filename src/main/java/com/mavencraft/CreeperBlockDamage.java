@@ -10,6 +10,8 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.level.storage.LevelResource;
 import org.slf4j.Logger;
 
@@ -46,7 +48,7 @@ public final class CreeperBlockDamage {
             net.minecraft.commands.CommandBuildContext registryAccess,
             Commands.CommandSelection environment) {
         dispatcher.register(Commands.literal("mavencraft-server")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                 .then(Commands.literal("creepers")
                         .then(Commands.literal("vanilla").executes(context -> set(context.getSource(), Mode.VANILLA)))
                         .then(Commands.literal("no-block-damage")

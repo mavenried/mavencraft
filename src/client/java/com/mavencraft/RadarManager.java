@@ -92,7 +92,7 @@ public final class RadarManager {
 
             threat.smoothedAngle = Mth.rotLerp(smoothing, threat.smoothedAngle, threat.targetAngle);
 
-            float proximity = Mth.clamp(1.0f - (threat.distance / range), 0.0f, 1.0f);
+            float proximity = Math.clamp(1.0f - (threat.distance / range), 0.0f, 1.0f);
 
             float size = 2.0f + proximity * 5.0f;
 

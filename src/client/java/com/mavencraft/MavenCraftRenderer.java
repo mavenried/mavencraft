@@ -6,8 +6,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -222,7 +222,7 @@ public final class MavenCraftRenderer {
         LevelRenderEvents.BEFORE_GIZMOS.register(MavenCraftRenderer::onRender);
     }
 
-    private static void onRender(LevelRenderContext ctx) {
+    private static void onRender(LevelSubmitContext ctx) {
 
         if (!enabled) {
             return;

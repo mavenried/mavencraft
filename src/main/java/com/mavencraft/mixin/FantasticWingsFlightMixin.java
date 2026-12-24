@@ -1,5 +1,6 @@
 package com.mavencraft.mixin;
 
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mavencraft.FlightMultiplierConfig;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,7 +26,7 @@ public abstract class FantasticWingsFlightMixin {
                             target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;",
                             ordinal = 0),
             require = 1)
-    private void mavencraft$boostHorizontalSprintFlightAcceleration(Args args, Player player) {
+    private void mavencraft$boostHorizontalSprintFlightAcceleration(Args args, @Local(argsOnly = true) Player player) {
         if (!player.isSprinting() || player.zza <= 0.0F) return;
 
         double multiplier = FlightMultiplierConfig.getMultiplier();

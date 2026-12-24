@@ -5,6 +5,9 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 import net.fabricmc.api.ClientModInitializer;
@@ -14,7 +17,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundChatCommandPacket;
 import net.minecraft.resources.Identifier;
@@ -23,6 +25,11 @@ public class MavenCraftClient implements ClientModInitializer {
 
     private static KeyMapping toggleKey;
     private static KeyMapping breadcrumbToggleKey;
+
+    private static CompletableFuture<Suggestions> suggest(Iterable<String> values, SuggestionsBuilder builder) {
+        values.forEach(builder::suggest);
+        return builder.buildFuture();
+    }
 
     private void toggleEnabled() {
         MavenCraftRenderer.setEnabled(!MavenCraftRenderer.enabled);
@@ -74,8 +81,8 @@ public class MavenCraftClient implements ClientModInitializer {
                             .then(LiteralArgumentBuilder.<FabricClientCommandSource>literal("enable")
                                     .then(RequiredArgumentBuilder.<FabricClientCommandSource, String>argument(
                                                     "id", StringArgumentType.string())
-                                            .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
-                                                    MavenCraftRenderer.ITEM_ALIAS_MAP.keySet(), builder))
+                                            .suggests((ctx, builder) ->
+                                                    suggest(MavenCraftRenderer.ITEM_ALIAS_MAP.keySet(), builder))
                                             .executes(ctx -> {
                                                 String id = StringArgumentType.getString(ctx, "id");
 
@@ -94,8 +101,8 @@ public class MavenCraftClient implements ClientModInitializer {
                             .then(LiteralArgumentBuilder.<FabricClientCommandSource>literal("disable")
                                     .then(RequiredArgumentBuilder.<FabricClientCommandSource, String>argument(
                                                     "id", StringArgumentType.string())
-                                            .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
-                                                    MavenCraftRenderer.ITEM_ALIAS_MAP.keySet(), builder))
+                                            .suggests((ctx, builder) ->
+                                                    suggest(MavenCraftRenderer.ITEM_ALIAS_MAP.keySet(), builder))
                                             .executes(ctx -> {
                                                 String id = StringArgumentType.getString(ctx, "id");
 
@@ -114,8 +121,8 @@ public class MavenCraftClient implements ClientModInitializer {
                             .then(LiteralArgumentBuilder.<FabricClientCommandSource>literal("only")
                                     .then(RequiredArgumentBuilder.<FabricClientCommandSource, String>argument(
                                                     "id", StringArgumentType.string())
-                                            .suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
-                                                    MavenCraftRenderer.ITEM_ALIAS_MAP.keySet(), builder))
+                                            .suggests((ctx, builder) ->
+                                                    suggest(MavenCraftRenderer.ITEM_ALIAS_MAP.keySet(), builder))
                                             .executes(ctx -> {
                                                 String id = StringArgumentType.getString(ctx, "id");
 

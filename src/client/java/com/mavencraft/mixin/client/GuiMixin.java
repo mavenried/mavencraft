@@ -1,7 +1,6 @@
 package com.mavencraft.mixin.client;
 
 import com.mavencraft.RadarHudRenderer;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class GuiMixin {
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void mavencraft$renderRadar(GuiGraphicsExtractor ctx, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void mavencraft$renderRadar(GuiGraphicsExtractor ctx, CallbackInfo ci) {
 
         ctx.nextStratum();
         RadarHudRenderer.render(ctx);

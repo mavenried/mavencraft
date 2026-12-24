@@ -43,7 +43,7 @@ public final class RadarHudRenderer {
         float rightX = -forwardY;
 
         float rightY = forwardX;
-        float strokeWidth = Mth.clamp(size * 0.18f, 0.9f, 1.5f);
+        float strokeWidth = Math.clamp(size * 0.18f, 0.9f, 1.5f);
 
         float tipX = forwardX * size * 0.55f;
         float tipY = forwardY * size * 0.55f;

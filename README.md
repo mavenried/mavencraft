@@ -1,6 +1,6 @@
 # MavenCraft
 
-A Fabric mod for Minecraft 26.3 with client overlays, server-side gameplay features, and optional Fantastic Wings integration:
+A Fabric mod for Minecraft 26.4 with client overlays, server-side gameplay features, and optional Fantastic Wings integration:
 
 - **X-Ray / Ore ESP** — highlights ores through walls with configurable colors and scan radius
 - **Threat Radar** — a compass-ring HUD that shows nearby hostile mobs as directional chevrons
@@ -21,19 +21,19 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 | Dependency    | Version        |
 | ------------- | -------------- |
-| Minecraft     | `26.3.x`       |
+| Minecraft     | `26.4`         |
 | Fabric Loader | `≥ 0.20.1`     |
-| Fabric API    | `0.165.2+26.3` |
+| Fabric API    | `0.170.1+26.4.1` |
 | Java          | `25`           |
 
 ---
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft `26.3.x`.
+1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft `26.4`.
 2. Drop `mavencraft-<version>.jar` into your `mods/` folder.
 3. Launch the game — MavenCraft config files are created in your config directory as needed.
-4. To use the sprint flight multiplier, also install Fantastic Wings for Minecraft `26.3.x`.
+4. To use the sprint flight multiplier, also install Fantastic Wings for Minecraft `26.4`.
 
 ---
 

@@ -47,15 +47,15 @@ spotless {
 }
 
 dependencies {
-    // Local run dependencies for testing the optional Fantastic Wings integration.
+    // Runtime-only dependencies for testing the optional Fantastic Wings integration.
     // These stay out of the MavenCraft mod jar and are not needed to compile it.
-    runtimeOnly files("libs/fantasticwings-v26.3.1.jar")
-    runtimeOnly "maven.modrinth:QAGBst4M:vbwu116x" // Puzzles Lib 26.3.16 Fabric
-    runtimeOnly "maven.modrinth:ohNO6lps:JpKvrr9J" // Forge Config API Port 26.3.1 Fabric
+    runtimeOnly "maven.modrinth:iGEcTqwK:ccqdtpWQ" // Fantastic Wings 26.4.1 Fabric
+    runtimeOnly "maven.modrinth:QAGBst4M:l7g01Nk8" // Puzzles Lib 26.4.6 Fabric
+    runtimeOnly "maven.modrinth:ohNO6lps:m3XFVcWH" // Forge Config API Port 26.4.4 Fabric
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    implementation "com.terraformersmc:modmenu:21.0.0"
+    implementation "com.terraformersmc:modmenu:22.0.0-rc.3"
 }
 
 processResources {

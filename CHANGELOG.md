@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.3
+
+### Updated
+
+- Added support for Minecraft 26.4.
+- Updated the development runtime to Fantastic Wings 26.4.1.
+
 ## 0.5.0
 
 ### Added
